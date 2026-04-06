@@ -104,7 +104,7 @@ export default function BirthdayWish() {
       },
       { 
         title: "More Memories Together 👍", 
-        text: "We'll meet soon and make more good memories together 👍",
+        text: "We'll meet soon Inshallah 👍",
         bgGradient: "from-purple-300 via-indigo-400 to-blue-400",
         isPhotoStep: true,
         photoIndex: 4,
@@ -177,32 +177,12 @@ export default function BirthdayWish() {
     setMusicOn((v) => !v);
   }, [playClick]);
 
-  // Typing effect
+  // Remove typing effect for smooth performance
   useEffect(() => {
-    setTyped("");
-    setIsTyping(true);
-
-    const full = steps[index].text;
-    let i = 0;
-    const speed = prefersReducedMotion ? 0 : 22;
-
-    if (speed === 0) {
-      setTyped(full);
-      setIsTyping(false);
-      return;
-    }
-
-    const id = window.setInterval(() => {
-      i++;
-      setTyped(full.slice(0, i));
-      if (i >= full.length) {
-        window.clearInterval(id);
-        setIsTyping(false);
-      }
-    }, speed);
-
-    return () => window.clearInterval(id);
-  }, [index, prefersReducedMotion, steps]);
+    // Show text immediately for smooth experience
+    setTyped(steps[index].text);
+    setIsTyping(false);
+  }, [index, steps]);
 
   // Finale moment
   useEffect(() => {
@@ -284,7 +264,7 @@ export default function BirthdayWish() {
 
   return (
     <div
-      className={`h-screen w-screen overflow-hidden relative bg-gradient-to-br ${steps[index].bgGradient} text-white`}
+      className={`h-screen max-h-screen overflow-hidden relative bg-gradient-to-br ${steps[index].bgGradient} text-white`}
       onPointerDown={onAnyUserGesture}
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
@@ -519,32 +499,6 @@ export default function BirthdayWish() {
                       transition={{ duration: 0.8 }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    
-                    {/* Creative photo overlay effects */}
-                    {steps[index].hasSparkles && (
-                      <div className="absolute inset-0 pointer-events-none">
-                        {Array.from({ length: 8 }).map((_, i) => (
-                          <motion.div
-                            key={i}
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: [0, 0.6, 0] }}
-                            transition={{
-                              duration: 3,
-                              repeat: Infinity,
-                              delay: i * 0.4,
-                              ease: "easeInOut"
-                            }}
-                            className="absolute text-2xl"
-                            style={{
-                              left: `${20 + Math.random() * 60}%`,
-                              top: `${20 + Math.random() * 60}%`
-                            }}
-                          >
-                            ✨
-                          </motion.div>
-                        ))}
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>
@@ -559,28 +513,8 @@ export default function BirthdayWish() {
               transition={{ duration: 0.6, delay: 0.6 }}
               className="relative"
             >
-              {/* Animated background glow */}
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-pink-400/20 via-purple-400/20 to-blue-400/20 rounded-3xl blur-xl"
-                animate={{
-                  background: [
-                    "linear-gradient(90deg, rgba(236,72,153,0.2), rgba(168,85,247,0.2), rgba(59,130,246,0.2))",
-                    "linear-gradient(180deg, rgba(168,85,247,0.2), rgba(59,130,246,0.2), rgba(236,72,153,0.2))",
-                    "linear-gradient(270deg, rgba(59,130,246,0.2), rgba(236,72,153,0.2), rgba(168,85,247,0.2))",
-                    "linear-gradient(360deg, rgba(236,72,153,0.2), rgba(168,85,247,0.2), rgba(59,130,246,0.2))"
-                  ]
-                }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              />
-              
-              {/* Glass message box */}
-              <div className="relative bg-white/15 backdrop-blur-lg rounded-3xl p-8 border border-white/25 shadow-2xl">
-                {/* Decorative corner elements */}
-                <div className="absolute top-2 left-2 w-6 h-6 border-t-2 border-l-2 border-white/30 rounded-tl-lg" />
-                <div className="absolute top-2 right-2 w-6 h-6 border-t-2 border-r-2 border-white/30 rounded-tr-lg" />
-                <div className="absolute bottom-2 left-2 w-6 h-6 border-b-2 border-l-2 border-white/30 rounded-bl-lg" />
-                <div className="absolute bottom-2 right-2 w-6 h-6 border-b-2 border-r-2 border-white/30 rounded-br-lg" />
-                
+              {/* Simple glass message box */}
+              <div className="relative bg-white/15 backdrop-blur-lg rounded-2xl p-4 border border-white/25 shadow-xl">
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={index}
@@ -592,9 +526,6 @@ export default function BirthdayWish() {
                     style={{ fontFamily: 'Georgia, serif' }}
                   >
                     {typed}
-                    <span
-                      className={`ml-3 inline-block w-2 h-5 bg-gradient-to-r from-pink-400 to-purple-400 rounded-full ${isTyping ? "opacity-100 animate-pulse" : "opacity-0"}`}
-                    />
                   </motion.p>
                 </AnimatePresence>
               </div>
@@ -603,7 +534,7 @@ export default function BirthdayWish() {
         </div>
 
         {/* Bottom controls with navigation arrows */}
-        <div className="flex items-center justify-between px-4 py-6">
+        <div className="flex items-center justify-between px-4 py-4">
           <button
             onClick={prev}
             disabled={index === 0}
